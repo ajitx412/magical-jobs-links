@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corporate Job Links</title>
+<meta name="claude:search" content="A job board directory with a built-in resume builder that collects career page links from large corporate employers. Visitors choose fresher or experienced (1+ to 8+ years), tick their skills, and see employers ranked by best match, then open the official openings page. Light and dark themes. Similar to a careers portal or job aggregator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: masthead, a filter panel (experience, skills, industry), then a grid of ranked employer cards. */
+:root{--bg:#f2f5fc;--surface:#ffffff;--ink:#0f1a33;--muted:#56627f;--line:#dbe2f2;--accent:#2457f5;--accent-ink:#fff;--chip:#e6edfd;--good:#0b7a4b;--good-bg:#dff4ea;--glow1:rgba(36,87,245,.14);--glow2:rgba(168,85,247,.10);
+--display:'Plus Jakarta Sans',system-ui,sans-serif;--body:'Plus Jakarta Sans',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080e1d;--surface:#111a30;--ink:#e9eefc;--muted:#97a3c0;--line:#22305a;--accent:#3b7bff;--accent-ink:#fff;--chip:#18264a;--good:#4fd1a0;--good-bg:#10332b;--glow1:rgba(59,123,255,.28);--glow2:rgba(168,85,247,.18);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#080e1d;--surface:#111a30;--ink:#e9eefc;--muted:#97a3c0;--line:#22305a;--accent:#3b7bff;--accent-ink:#fff;--chip:#18264a;--good:#4fd1a0;--good-bg:#10332b;--glow1:rgba(59,123,255,.28);--glow2:rgba(168,85,247,.18);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 480px at 12% -8%,var(--glow1),transparent 60%),radial-gradient(700px 420px at 92% 0%,var(--glow2),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--body);line-height:1.5}
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;text-wrap:balance;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.top{padding:36px 0 20px}
+.kicker{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+header.top h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.1;max-width:18ch}
+header.top p.lede{max-width:60ch;color:var(--muted);margin:14px 0 0;font-size:1.05rem}
+</style>
+<style>
+nav.tabs{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;align-items:center;gap:8px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;margin-right:auto;font-size:1.05rem}
+.brand i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#a855f7);display:inline-block}
+nav.tabs a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:.9rem;padding:8px 14px;border-radius:999px;color:var(--muted);border:1px solid transparent}
+nav.tabs a svg{width:16px;height:16px}
+nav.tabs a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+nav.tabs a:not([aria-current="page"]):hover{background:var(--chip);color:var(--ink)}
+.tt{font:inherit;font-weight:600;font-size:.85rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.hero{padding:40px 0 26px;display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+@media (min-width:900px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}}
+.pill{display:inline-flex;gap:8px;align-items:center;font-size:.85rem;font-weight:600;padding:6px 14px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--good)}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.7rem);line-height:1.1;margin:16px 0 14px;max-width:16ch}
+.hl{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:0 .28em;border-radius:.35em}
+.hero .lede{max-width:52ch;color:var(--muted);font-size:1.05rem;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta a,.cta button{font:inherit;font-weight:700;font-size:.95rem;padding:11px 20px;border-radius:999px;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.cta .main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stats{display:grid;gap:14px;width:100%;max-width:360px;justify-self:end}
+.stat{background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:16px 20px;box-shadow:0 12px 40px rgba(8,14,29,.18)}
+.stat:nth-child(2){margin-left:34px}.stat:nth-child(3){margin-right:34px}
+.stat b{display:block;font-size:2.1rem;font-weight:800;line-height:1.05;color:var(--accent)}
+.stat span{font-size:.85rem;color:var(--muted)}
+.sect{margin:10px 0 0;font-size:1.35rem}
+.sub{margin:4px 0 14px;color:var(--muted);font-size:.92rem}
+.logos{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.logo{display:flex;flex-direction:column;align-items:center;gap:6px;width:96px;padding:12px 8px;border-radius:16px;background:var(--surface);border:1px solid var(--line);text-decoration:none;font-size:.78rem;font-weight:600}
+.logo:hover,.cat:hover,.card:hover{border-color:var(--accent)}
+.av{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;color:#fff;font-weight:800;font-size:.85rem;flex:none}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:26px}
+.cat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;font:inherit;color:var(--ink);padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);cursor:pointer}
+.cat b{font-size:.95rem}.cat span.n{font-size:.8rem;color:var(--muted)}
+.crow{display:flex;gap:12px;align-items:center}
+.card{border-radius:16px;transition:border-color .15s,transform .15s}
+.card:hover{transform:translateY(-2px)}
+.panel{border-radius:18px}
+.chip,.go,.btn{border-radius:999px}
+@media (prefers-reduced-motion:reduce){.card:hover{transform:none}}
+</style>
+<nav class="tabs" aria-label="Site sections"><div class="wrap">
+<span class="brand"><i></i>Corporate Job Links</span>
+<a href="#jobs" id="tab-jobs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>Job openings</a>
+<a href="#resume" id="tab-resume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Resume builder</a>
+<button type="button" class="tt" id="tt">Light mode</button>
+</div></nav>
+<div id="view-jobs">
+<div class="wrap">
+<section class="hero">
+<div>
+<span class="pill" id="hp">Employers in one place</span>
+<h1>Find your next role at a <span class="hl">leading employer</span></h1>
+<p class="lede">Choose fresher or experienced, tick your skills, and the best matches come first. Then build a resume that matches the job description.</p>
+<div class="cta"><a class="main" href="#jobs" id="cta1">Browse employers</a><a href="#resume">Build a resume</a></div>
+</div>
+<div class="stats" aria-label="Site summary">
+<div class="stat"><b id="s1">0</b><span>Employers listed</span></div>
+<div class="stat"><b id="s2">0</b><span>Industries covered</span></div>
+<div class="stat"><b id="s3">0</b><span>Skills you can match</span></div>
+</div>
+</section>
+<h2 class="sect">Popular employers</h2>
+<p class="sub">Open their careers pages directly.</p>
+<div class="logos" id="logos"></div>
+<h2 class="sect">Explore by industry</h2>
+<p class="sub">Pick an industry to filter the list below.</p>
+<div class="cats" id="cats"></div>
+</div>
+
+
+<style>
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:16px}
+.row{display:flex;flex-direction:column;gap:8px}
+.lab{font-size:.85rem;font-weight:600}
+.hint{font-size:.82rem;color:var(--muted);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.9rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.exprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,.search{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.search{width:100%;padding:12px 14px}
+.reset{align-self:flex-start;font:inherit;font-size:.88rem;background:none;border:none;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline}
+.count{font-size:.9rem;color:var(--muted);margin:0}
+</style>
+<div class="wrap"><section class="panel" id="filters" aria-label="Filters">
+<div class="row">
+<span class="lab" id="explab">Experience</span>
+<div class="exprow" role="group" aria-labelledby="explab">
+<button type="button" class="chip" data-exp="any" aria-pressed="true">Any</button>
+<button type="button" class="chip" data-exp="fresher" aria-pressed="false">Fresher</button>
+<button type="button" class="chip" data-exp="exp" aria-pressed="false">Experienced</button>
+<label for="yrs" class="hint" id="yrslab" hidden>Years of experience</label>
+<select id="yrs" hidden>
+<option value="1">1+ years</option><option value="2">2+ years</option><option value="3" selected>3+ years</option><option value="5">5+ years</option><option value="8">8+ years</option>
+</select>
+</div></div>
+<div class="row">
+<span class="lab" id="sklab">Your skills <span class="hint">(pick all that apply)</span></span>
+<div class="chips" id="skills" role="group" aria-labelledby="sklab"></div>
+</div>
+<div class="row">
+<span class="lab" id="indlab">Industry</span>
+<div class="chips" id="inds" role="group" aria-labelledby="indlab"></div>
+</div>
+<div class="row">
+<label class="lab" for="q">Search by company name</label>
+<input id="q" class="search" type="search" placeholder="e.g. Infosys, bank" autocomplete="off">
+</div>
+<button type="button" class="reset" id="reset">Clear all filters</button>
+</section></div>
+
+<style>
+main{padding:20px 0 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:12px}
+.card{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card.top{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.card h2{font-size:1.2rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.75rem;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--chip);color:var(--ink)}
+.tag.best{background:var(--accent);color:var(--accent-ink)}
+.tag.fit{background:var(--good-bg);color:var(--good)}
+.card p{margin:0;color:var(--muted);font-size:.92rem}
+.matches{font-size:.85rem;margin:0;flex:1}
+.matches b{color:var(--good)}
+.go{align-self:flex-start;margin-top:4px;text-decoration:none;font-weight:600;font-size:.92rem;padding:8px 14px;border-radius:8px;background:var(--accent);color:var(--accent-ink)}
+.go:hover{filter:brightness(1.1)}
+.empty{padding:32px 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);font-size:.88rem}
+footer p{max-width:72ch;margin:0 0 6px}
+</style>
+<main><div class="wrap">
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid" id="grid"></div>
+<p class="empty" id="empty" hidden>No employers match all these filters. Remove a skill or choose a different industry.</p>
+</div></main>
+<footer><div class="wrap">
+<p>Matches are suggestions based on the hiring areas each employer is generally known for. They are not a live list of vacancies. Open the careers page to see what is open today. "Find careers page" opens a web search because no direct link was listed.</p>
+<p>Always apply on the company's own website. Genuine employers do not ask for a fee to process an application.</p>
+</div></footer>
+</div>
+<div id="view-resume" hidden>
+<style>
+.rb{padding:24px 16px 56px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media (min-width:900px){.rb{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.rb h2{font-size:1.4rem}
+.rb .panel{gap:14px}
+.f{display:flex;flex-direction:column;gap:4px}
+.f label{font-size:.85rem;font-weight:600}
+.f input,.f textarea,.f select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+.f textarea{resize:vertical;min-height:72px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.xp{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.btn{font:inherit;font-weight:600;font-size:.92rem;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.out{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cover{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.cover h2{font-size:1.1rem;margin-bottom:8px}
+.bar2{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar2>i{display:block;height:100%;background:var(--good)}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.kw li{font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--good-bg);color:var(--good);font-weight:600}
+.kw li.miss{background:var(--chip);color:var(--ink)}
+.note{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.paper{background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;padding:28px 30px;font-family:Georgia,'Times New Roman',serif;font-size:.95rem;line-height:1.45;min-height:240px;overflow-wrap:anywhere}
+.paper h1{font-family:Georgia,serif;font-size:1.6rem;margin:0}
+.paper .ct{color:#444;font-size:.88rem;margin:2px 0 10px}
+.paper h3{font-family:Arial,sans-serif;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #999;margin:14px 0 6px;padding-bottom:2px}
+.paper .h{display:flex;justify-content:space-between;gap:12px;font-weight:bold}
+.paper .h span:last-child{font-weight:normal;white-space:nowrap}
+.paper ul{margin:4px 0 8px;padding-left:20px}
+.paper p{margin:0 0 6px}
+.empty2{color:#666;font-family:var(--body)}
+.paper{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.paper::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='160'%3E%3Ctext x='20' y='95' transform='rotate(-24 130 80)' font-family='Arial' font-size='20' fill='%23000' fill-opacity='.07'%3EPREVIEW ONLY%3C/text%3E%3C/svg%3E")}
+@media print{#view-resume .paper{display:none}}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{position:relative;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:22px;width:min(100%,420px);display:flex;flex-direction:column;gap:12px}
+.mbox h2{font-size:1.3rem;padding-right:28px}
+.mbox .x{position:absolute;top:8px;right:10px;font-size:1.6rem;line-height:1;background:none;border:none;color:var(--muted);cursor:pointer}
+.demo{margin:0;font-size:.85rem;padding:8px 10px;border-radius:8px;background:var(--chip)}
+.plan{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.plan input{margin-top:4px}
+.plan b{display:block}
+.score{font-family:var(--display);font-size:2.2rem;line-height:1.1}
+.scorebox{margin-bottom:14px}
+.ticks{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 14px}
+.ticks label{font-size:.9rem}
+.pj{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem}
+.pj input{margin-top:4px}
+.pj b{display:block}
+.pjt{display:block;color:var(--muted)}
+.up{display:flex;flex-direction:column;gap:6px;border:2px dashed var(--accent);border-radius:10px;padding:12px}
+.linkbtn{align-self:flex-start;font:inherit;font-size:.88rem;background:none;border:none;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+</style>
+<div class="wrap rb">
+<section class="panel" aria-label="Resume details">
+<div><h2>Build a resume for a job</h2>
+<p class="note">Upload your old resume, paste the job description, and get a new resume with your skills and points ordered to match the job. Everything runs in your browser and nothing is sent anywhere.</p></div>
+<div class="up">
+<div class="f"><label for="r-file">Step 1. Upload your old resume (PDF, Word .docx or text)</label>
+<input id="r-file" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"></div>
+<p class="note" id="up-st" role="status">The site reads your name, contact details, skills, jobs, projects and education from it. Check every field after it loads.</p>
+<button type="button" class="linkbtn" id="man">I do not have a resume, I will type my details</button>
+</div>
+<div class="f"><label for="r-jd">Step 2. Job description</label><textarea id="r-jd" rows="7" placeholder="Paste the full job description here"></textarea></div>
+<div class="two">
+<div class="f"><label for="r-role">Target job title</label><input id="r-role" placeholder="e.g. Java Developer"></div>
+<div class="f"><label for="r-exp">Your experience</label><select id="r-exp"><option value="0">Fresher</option><option value="1">1+ years</option><option value="2">2+ years</option><option value="3">3+ years</option><option value="5">5+ years</option><option value="8">8+ years</option></select></div>
+</div>
+<div class="two">
+<div class="f"><label for="r-name">Full name</label><input id="r-name" autocomplete="name"></div>
+<div class="f"><label for="r-email">Email</label><input id="r-email" type="email" autocomplete="email"></div>
+<div class="f"><label for="r-phone">Phone</label><input id="r-phone" autocomplete="tel"></div>
+<div class="f"><label for="r-city">City</label><input id="r-city"></div>
+</div>
+<div class="f"><label for="r-link">LinkedIn or portfolio link (optional)</label><input id="r-link"></div>
+<div class="f"><label for="r-skills">Your skills, separated by commas</label><textarea id="r-skills" rows="3" placeholder="e.g. Java, SQL, Spring Boot, Git"></textarea></div>
+<div class="f"><label for="r-sum">Summary (optional, leave empty to write one for you)</label><textarea id="r-sum" rows="2"></textarea></div>
+<div id="xps" class="row"></div>
+<button type="button" class="btn" id="addxp">Add another job</button>
+<div class="f"><label for="r-proj">Projects (one per line, optional)</label><textarea id="r-proj" rows="3" placeholder="Project name: what you built and the result"></textarea></div>
+<div class="f"><label for="r-edu">Education (one per line)</label><textarea id="r-edu" rows="2" placeholder="B.Tech Computer Science, ABC University, 2024"></textarea></div>
+<div class="btns"><button type="button" class="btn primary" id="mk">Create resume</button><button type="button" class="btn" id="ex">Fill with example</button><button type="button" class="btn" id="clr">Clear form</button></div>
+</section>
+<section class="out" aria-label="Resume result" aria-live="polite">
+<div class="cover" id="cover"><h2>Job match</h2><p class="note">Paste a job description and press Create resume. You will see which keywords your resume covers and which are missing.</p></div>
+<div class="paper" id="paper" aria-label="Resume preview, view only"><p class="empty2">Your resume appears here. Change anything in the form on the left and press Create resume again.</p></div>
+<div class="btns"><button type="button" class="btn primary" id="dl">Download resume (PDF)</button><span class="note" id="cpn" role="status"></span></div>
+<p class="note">The preview is view only. The PDF has real text, so applicant tracking systems can read it. Only add skills you really have.</p>
+</section>
+</div>
+</div>
+
+
+<script>
+/* To add a company, copy one line and change it.
+   Fields: name, industry, description, careers link, skills, levels (f = fresher, m = 1-4 years, s = 5+ years), 1 if the link is a search. */
+var JOBS=[["Accenture","IT Services","IT services, consulting and digital engineering roles.","https://www.accenture.com/careers",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["TCS","IT Services","IT services, consulting and digital engineering roles.","https://www.tcs.com/careers",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["Infosys","IT Services","IT services, consulting and digital engineering roles.","https://www.infosys.com/careers",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["Wipro","IT Services","IT services, consulting and digital engineering roles.","https://careers.wipro.com",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["HCLTech","IT Services","IT services, consulting and digital engineering roles.","https://www.hcltech.com/careers",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["Tech Mahindra","IT Services","IT services, consulting and digital engineering roles.","https://careers.techmahindra.com",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["Capgemini","IT Services","IT services, consulting and digital engineering roles.","https://www.capgemini.com/careers",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["Cognizant","IT Services","IT services, consulting and digital engineering roles.","https://careers.cognizant.com",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["LTIMindtree","IT Services","IT services, consulting and digital engineering roles.","https://careers.ltimindtree.com",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["Mphasis","IT Services","IT services, consulting and digital engineering roles.","https://careers.mphasis.com",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["Hexaware","IT Services","IT services, consulting and digital engineering roles.","https://hexaware.com/careers",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["Birlasoft","IT Services","IT services, consulting and digital engineering roles.","https://www.birlasoft.com/careers",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["Persistent","IT Services","IT services, consulting and digital engineering roles.","https://www.persistent.com/careers",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["KPIT","IT Services","IT services, consulting and digital engineering roles.","https://www.kpit.com/careers",["Electrical and Embedded","Java","Python","Testing and QA","Cloud"],"fm",0],["Coforge","IT Services","IT services, consulting and digital engineering roles.","https://www.coforge.com/careers",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["Nagarro","IT Services","IT services, consulting and digital engineering roles.","https://www.nagarro.com/en/careers",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["CGI","IT Services","IT services, consulting and digital engineering roles.","https://www.cgi.com/en/careers",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["Atos","IT Services","IT services, consulting and digital engineering roles.","https://atos.net/en/careers",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["DXC Technology","IT Services","IT services, consulting and digital engineering roles.","https://careers.dxc.com",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["NTT DATA","IT Services","IT services, consulting and digital engineering roles.","https://services.global.ntt/en-us/careers",["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Consulting"],"fm",0],["Microsoft","Big Tech","Software, cloud, product and hardware engineering roles.","https://careers.microsoft.com",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["Google","Big Tech","Software, cloud, product and hardware engineering roles.","https://careers.google.com",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["Amazon","Big Tech","Software, cloud, product and hardware engineering roles.","https://www.amazon.jobs",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["Apple","Big Tech","Software, cloud, product and hardware engineering roles.","https://jobs.apple.com",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["Meta","Big Tech","Software, cloud, product and hardware engineering roles.","https://www.metacareers.com",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["Adobe","Big Tech","Software, cloud, product and hardware engineering roles.","https://careers.adobe.com",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["Oracle","Big Tech","Software, cloud, product and hardware engineering roles.","https://careers.oracle.com",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["Salesforce","Big Tech","Software, cloud, product and hardware engineering roles.","https://careers.salesforce.com",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["ServiceNow","Big Tech","Software, cloud, product and hardware engineering roles.","https://careers.servicenow.com",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["SAP","Big Tech","Software, cloud, product and hardware engineering roles.","https://jobs.sap.com",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["VMware","Big Tech","Software, cloud, product and hardware engineering roles.","https://careers.vmware.com",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["Cisco","Big Tech","Software, cloud, product and hardware engineering roles.","https://jobs.cisco.com",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["IBM","Big Tech","Software, cloud, product and hardware engineering roles.","https://www.ibm.com/careers",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["Intel","Big Tech","Software, cloud, product and hardware engineering roles.","https://jobs.intel.com",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["Qualcomm","Big Tech","Software, cloud, product and hardware engineering roles.","https://www.qualcomm.com/company/careers",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["NVIDIA","Big Tech","Software, cloud, product and hardware engineering roles.","https://www.nvidia.com/careers",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["Dell","Big Tech","Software, cloud, product and hardware engineering roles.","https://jobs.dell.com",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["HP","Big Tech","Software, cloud, product and hardware engineering roles.","https://jobs.hp.com",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["Juniper Networks","Big Tech","Software, cloud, product and hardware engineering roles.","https://careers.juniper.net",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["Red Hat","Big Tech","Software, cloud, product and hardware engineering roles.","https://www.redhat.com/en/jobs",["Cloud","Data and AI","Python","Java","DevOps","Cybersecurity","Product and Design","Sales and Marketing"],"ms",0],["JPMorgan Chase","Banking","Banking, markets, risk, technology and operations roles.","https://careers.jpmorgan.com",["Banking and Risk","Finance and Accounting","Java","Data and AI","Cybersecurity","Sales and Marketing","HR"],"fms",0],["Goldman Sachs","Banking","Banking, markets, risk, technology and operations roles.","https://www.goldmansachs.com/careers",["Banking and Risk","Finance and Accounting","Java","Data and AI","Cybersecurity","Sales and Marketing","HR"],"fms",0],["Morgan Stanley","Banking","Banking, markets, risk, technology and operations roles.","https://www.morganstanley.com/careers",["Banking and Risk","Finance and Accounting","Java","Data and AI","Cybersecurity","Sales and Marketing","HR"],"fms",0],["American Express","Banking","Banking, markets, risk, technology and operations roles.","https://careers.americanexpress.com",["Banking and Risk","Finance and Accounting","Java","Data and AI","Cybersecurity","Sales and Marketing","HR"],"fms",0],["Citi","Banking","Banking, markets, risk, technology and operations roles.","https://jobs.citi.com",["Banking and Risk","Finance and Accounting","Java","Data and AI","Cybersecurity","Sales and Marketing","HR"],"fms",0],["HSBC","Banking","Banking, markets, risk, technology and operations roles.","https://www.hsbc.com/careers",["Banking and Risk","Finance and Accounting","Java","Data and AI","Cybersecurity","Sales and Marketing","HR"],"fms",0],["Barclays","Banking","Banking, markets, risk, technology and operations roles.","https://search.jobs.barclays",["Banking and Risk","Finance and Accounting","Java","Data and AI","Cybersecurity","Sales and Marketing","HR"],"fms",0],["Deutsche Bank","Banking","Banking, markets, risk, technology and operations roles.","https://careers.db.com",["Banking and Risk","Finance and Accounting","Java","Data and AI","Cybersecurity","Sales and Marketing","HR"],"fms",0],["Standard Chartered","Banking","Banking, markets, risk, technology and operations roles.","https://www.sc.com/careers",["Banking and Risk","Finance and Accounting","Java","Data and AI","Cybersecurity","Sales and Marketing","HR"],"fms",0],["Wells Fargo","Banking","Banking, markets, risk, technology and operations roles.","https://www.wellsfargojobs.com",["Banking and Risk","Finance and Accounting","Java","Data and AI","Cybersecurity","Sales and Marketing","HR"],"fms",0],["Flipkart","Consumer Internet","Technology, product, operations and growth roles at a consumer app company.","https://www.google.com/search?q=Flipkart+careers+jobs",["Java","Python","Data and AI","Mobile","Product and Design","Operations and Supply Chain","Sales and Marketing"],"ms",1],["Meesho","Consumer Internet","Technology, product, operations and growth roles at a consumer app company.","https://www.google.com/search?q=Meesho+careers+jobs",["Java","Python","Data and AI","Mobile","Product and Design","Operations and Supply Chain","Sales and Marketing"],"ms",1],["Myntra","Consumer Internet","Technology, product, operations and growth roles at a consumer app company.","https://www.google.com/search?q=Myntra+careers+jobs",["Java","Python","Data and AI","Mobile","Product and Design","Operations and Supply Chain","Sales and Marketing"],"ms",1],["Swiggy","Consumer Internet","Technology, product, operations and growth roles at a consumer app company.","https://www.google.com/search?q=Swiggy+careers+jobs",["Java","Python","Data and AI","Mobile","Product and Design","Operations and Supply Chain","Sales and Marketing"],"ms",1],["Zomato","Consumer Internet","Technology, product, operations and growth roles at a consumer app company.","https://www.google.com/search?q=Zomato+careers+jobs",["Java","Python","Data and AI","Mobile","Product and Design","Operations and Supply Chain","Sales and Marketing"],"ms",1],["Paytm","Consumer Internet","Technology, product, operations and growth roles at a consumer app company.","https://www.google.com/search?q=Paytm+careers+jobs",["Java","Python","Data and AI","Mobile","Product and Design","Operations and Supply Chain","Sales and Marketing"],"ms",1],["PhonePe","Consumer Internet","Technology, product, operations and growth roles at a consumer app company.","https://www.google.com/search?q=PhonePe+careers+jobs",["Java","Python","Data and AI","Mobile","Product and Design","Operations and Supply Chain","Sales and Marketing"],"ms",1],["Razorpay","Consumer Internet","Technology, product, operations and growth roles at a consumer app company.","https://www.google.com/search?q=Razorpay+careers+jobs",["Java","Python","Data and AI","Mobile","Product and Design","Operations and Supply Chain","Sales and Marketing"],"ms",1],["Uber","Consumer Internet","Technology, product, operations and growth roles at a consumer app company.","https://www.google.com/search?q=Uber+careers+jobs",["Java","Python","Data and AI","Mobile","Product and Design","Operations and Supply Chain","Sales and Marketing"],"ms",1],["Ola","Consumer Internet","Technology, product, operations and growth roles at a consumer app company.","https://www.google.com/search?q=Ola+careers+jobs",["Java","Python","Data and AI","Mobile","Product and Design","Operations and Supply Chain","Sales and Marketing"],"ms",1],["Atlassian","SaaS and Product","Software product engineering, cloud and go-to-market roles.","https://www.google.com/search?q=Atlassian+careers+jobs",["Cloud","Python","Java","DevOps","Product and Design","Sales and Marketing","Data and AI"],"ms",1],["HubSpot","SaaS and Product","Software product engineering, cloud and go-to-market roles.","https://www.google.com/search?q=HubSpot+careers+jobs",["Cloud","Python","Java","DevOps","Product and Design","Sales and Marketing","Data and AI"],"ms",1],["Workday","SaaS and Product","Software product engineering, cloud and go-to-market roles.","https://www.google.com/search?q=Workday+careers+jobs",["Cloud","Python","Java","DevOps","Product and Design","Sales and Marketing","Data and AI"],"ms",1],["Twilio","SaaS and Product","Software product engineering, cloud and go-to-market roles.","https://www.google.com/search?q=Twilio+careers+jobs",["Cloud","Python","Java","DevOps","Product and Design","Sales and Marketing","Data and AI"],"ms",1],["Dropbox","SaaS and Product","Software product engineering, cloud and go-to-market roles.","https://www.google.com/search?q=Dropbox+careers+jobs",["Cloud","Python","Java","DevOps","Product and Design","Sales and Marketing","Data and AI"],"ms",1],["Zoom","SaaS and Product","Software product engineering, cloud and go-to-market roles.","https://www.google.com/search?q=Zoom+careers+jobs",["Cloud","Python","Java","DevOps","Product and Design","Sales and Marketing","Data and AI"],"ms",1],["GitLab","SaaS and Product","Software product engineering, cloud and go-to-market roles.","https://www.google.com/search?q=GitLab+careers+jobs",["Cloud","Python","Java","DevOps","Product and Design","Sales and Marketing","Data and AI"],"ms",1],["Shopify","SaaS and Product","Software product engineering, cloud and go-to-market roles.","https://www.google.com/search?q=Shopify+careers+jobs",["Cloud","Python","Java","DevOps","Product and Design","Sales and Marketing","Data and AI"],"ms",1],["Snowflake","SaaS and Product","Software product engineering, cloud and go-to-market roles.","https://www.google.com/search?q=Snowflake+careers+jobs",["Python","Data and AI","Cloud","Product and Design"],"ms",1],["Databricks","SaaS and Product","Software product engineering, cloud and go-to-market roles.","https://www.google.com/search?q=Databricks+careers+jobs",["Python","Data and AI","Cloud","Product and Design"],"ms",1],["OpenAI","Analytics","Data science, analytics and AI consulting roles.","https://www.google.com/search?q=OpenAI+careers+jobs",["Python","Data and AI","Cloud","Product and Design"],"fm",1],["Palantir","Analytics","Data science, analytics and AI consulting roles.","https://www.google.com/search?q=Palantir+careers+jobs",["Python","Data and AI","Cloud","Product and Design"],"fm",1],["SAS","Analytics","Data science, analytics and AI consulting roles.","https://www.google.com/search?q=SAS+careers+jobs",["Data and AI","Python","Cloud","Consulting"],"fm",1],["Teradata","Analytics","Data science, analytics and AI consulting roles.","https://www.google.com/search?q=Teradata+careers+jobs",["Data and AI","Python","Cloud","Consulting"],"fm",1],["Informatica","Analytics","Data science, analytics and AI consulting roles.","https://www.google.com/search?q=Informatica+careers+jobs",["Data and AI","Python","Cloud","Consulting"],"fm",1],["Cloudera","Analytics","Data science, analytics and AI consulting roles.","https://www.google.com/search?q=Cloudera+careers+jobs",["Data and AI","Python","Cloud","Consulting"],"fm",1],["Fractal Analytics","Analytics","Data science, analytics and AI consulting roles.","https://www.google.com/search?q=Fractal+Analytics+careers+jobs",["Data and AI","Python","Cloud","Consulting"],"fm",1],["Mu Sigma","Analytics","Data science, analytics and AI consulting roles.","https://www.google.com/search?q=Mu+Sigma+careers+jobs",["Data and AI","Python","Cloud","Consulting"],"fm",1],["Tiger Analytics","Analytics","Data science, analytics and AI consulting roles.","https://www.google.com/search?q=Tiger+Analytics+careers+jobs",["Data and AI","Python","Cloud","Consulting"],"fm",1],["LatentView Analytics","Analytics","Data science, analytics and AI consulting roles.","https://www.google.com/search?q=LatentView+Analytics+careers+jobs",["Data and AI","Python","Cloud","Consulting"],"fm",1],["Qualitest","Testing and QA","Software testing, automation and quality engineering roles.","https://www.google.com/search?q=Qualitest+careers+jobs",["Testing and QA","DevOps","Java","Python","Mobile"],"fm",1],["TestingXperts","Testing and QA","Software testing, automation and quality engineering roles.","https://www.google.com/search?q=TestingXperts+careers+jobs",["Testing and QA","DevOps","Java","Python","Mobile"],"fm",1],["Cigniti","Testing and QA","Software testing, automation and quality engineering roles.","https://www.google.com/search?q=Cigniti+careers+jobs",["Testing and QA","DevOps","Java","Python","Mobile"],"fm",1],["QA InfoTech","Testing and QA","Software testing, automation and quality engineering roles.","https://www.google.com/search?q=QA+InfoTech+careers+jobs",["Testing and QA","DevOps","Java","Python","Mobile"],"fm",1],["Tricentis","Testing and QA","Software testing, automation and quality engineering roles.","https://www.google.com/search?q=Tricentis+careers+jobs",["Testing and QA","DevOps","Java","Python","Mobile"],"fm",1],["BrowserStack","Testing and QA","Software testing, automation and quality engineering roles.","https://www.google.com/search?q=BrowserStack+careers+jobs",["Testing and QA","DevOps","Java","Python","Mobile"],"fm",1],["SmartBear","Testing and QA","Software testing, automation and quality engineering roles.","https://www.google.com/search?q=SmartBear+careers+jobs",["Testing and QA","DevOps","Java","Python","Mobile"],"fm",1],["Applause","Testing and QA","Software testing, automation and quality engineering roles.","https://www.google.com/search?q=Applause+careers+jobs",["Testing and QA","DevOps","Java","Python","Mobile"],"fm",1],["Sogeti","Testing and QA","Software testing, automation and quality engineering roles.","https://www.google.com/search?q=Sogeti+careers+jobs",["Testing and QA","DevOps","Java","Python","Mobile"],"fm",1],["Test Yantra","Testing and QA","Software testing, automation and quality engineering roles.","https://www.google.com/search?q=Test+Yantra+careers+jobs",["Testing and QA","DevOps","Java","Python","Mobile"],"fm",1],["Ericsson","Telecom and Hardware","Telecom, networking and electronics engineering roles.","https://www.google.com/search?q=Ericsson+careers+jobs",["Electrical and Embedded","Cloud","Cybersecurity","Sales and Marketing","Operations and Supply Chain"],"fms",1],["Nokia","Telecom and Hardware","Telecom, networking and electronics engineering roles.","https://www.google.com/search?q=Nokia+careers+jobs",["Electrical and Embedded","Cloud","Cybersecurity","Sales and Marketing","Operations and Supply Chain"],"fms",1],["Airtel","Telecom and Hardware","Telecom, networking and electronics engineering roles.","https://www.google.com/search?q=Airtel+careers+jobs",["Electrical and Embedded","Cloud","Cybersecurity","Sales and Marketing","Operations and Supply Chain"],"fms",1],["Jio","Telecom and Hardware","Telecom, networking and electronics engineering roles.","https://www.google.com/search?q=Jio+careers+jobs",["Electrical and Embedded","Cloud","Cybersecurity","Sales and Marketing","Operations and Supply Chain"],"fms",1],["Vodafone Idea","Telecom and Hardware","Telecom, networking and electronics engineering roles.","https://www.google.com/search?q=Vodafone+Idea+careers+jobs",["Electrical and Embedded","Cloud","Cybersecurity","Sales and Marketing","Operations and Supply Chain"],"fms",1],["Samsung","Telecom and Hardware","Telecom, networking and electronics engineering roles.","https://www.google.com/search?q=Samsung+careers+jobs",["Electrical and Embedded","Cloud","Cybersecurity","Sales and Marketing","Operations and Supply Chain"],"fms",1],["Broadcom","Telecom and Hardware","Telecom, networking and electronics engineering roles.","https://www.google.com/search?q=Broadcom+careers+jobs",["Electrical and Embedded","Cloud","Cybersecurity","Sales and Marketing","Operations and Supply Chain"],"fms",1],["CommScope","Telecom and Hardware","Telecom, networking and electronics engineering roles.","https://www.google.com/search?q=CommScope+careers+jobs",["Electrical and Embedded","Cloud","Cybersecurity","Sales and Marketing","Operations and Supply Chain"],"fms",1],["Arista Networks","Telecom and Hardware","Telecom, networking and electronics engineering roles.","https://www.google.com/search?q=Arista+Networks+careers+jobs",["Electrical and Embedded","Cloud","Cybersecurity","Sales and Marketing","Operations and Supply Chain"],"fms",1],["Extreme Networks","Telecom and Hardware","Telecom, networking and electronics engineering roles.","https://www.google.com/search?q=Extreme+Networks+careers+jobs",["Electrical and Embedded","Cloud","Cybersecurity","Sales and Marketing","Operations and Supply Chain"],"fms",1],["Freshworks","SaaS and Product","Product engineering, design and sales roles at a software company.","https://www.google.com/search?q=Freshworks+careers+jobs",["Java","Python","Mobile","Product and Design","Sales and Marketing","Cloud"],"ms",1],["Zoho","SaaS and Product","Product engineering, design and sales roles at a software company.","https://www.google.com/search?q=Zoho+careers+jobs",["Java","Python","Mobile","Product and Design","Sales and Marketing","Cloud"],"ms",1],["Postman","SaaS and Product","Product engineering, design and sales roles at a software company.","https://www.google.com/search?q=Postman+careers+jobs",["Java","Python","Mobile","Product and Design","Sales and Marketing","Cloud"],"ms",1],["Chargebee","SaaS and Product","Product engineering, design and sales roles at a software company.","https://www.google.com/search?q=Chargebee+careers+jobs",["Java","Python","Mobile","Product and Design","Sales and Marketing","Cloud"],"ms",1],["Gupshup","SaaS and Product","Product engineering, design and sales roles at a software company.","https://www.google.com/search?q=Gupshup+careers+jobs",["Java","Python","Mobile","Product and Design","Sales and Marketing","Cloud"],"ms",1],["Darwinbox","SaaS and Product","Product engineering, design and sales roles at a software company.","https://www.google.com/search?q=Darwinbox+careers+jobs",["Java","Python","Mobile","Product and Design","Sales and Marketing","Cloud"],"ms",1],["Innovaccer","SaaS and Product","Product engineering, design and sales roles at a software company.","https://www.google.com/search?q=Innovaccer+careers+jobs",["Java","Python","Mobile","Product and Design","Sales and Marketing","Cloud"],"ms",1],["Unacademy","SaaS and Product","Product engineering, design and sales roles at a software company.","https://www.google.com/search?q=Unacademy+careers+jobs",["Java","Python","Mobile","Product and Design","Sales and Marketing","Cloud"],"ms",1],["Vedantu","SaaS and Product","Product engineering, design and sales roles at a software company.","https://www.google.com/search?q=Vedantu+careers+jobs",["Java","Python","Mobile","Product and Design","Sales and Marketing","Cloud"],"ms",1],["Siemens","Industrial","Industrial engineering, automation and manufacturing roles.","https://www.google.com/search?q=Siemens+careers+jobs",["Electrical and Embedded","Mechanical and Civil","Operations and Supply Chain","Python"],"fms",1],["GE Aerospace","Industrial","Industrial engineering, automation and manufacturing roles.","https://www.google.com/search?q=GE+Aerospace+careers+jobs",["Electrical and Embedded","Mechanical and Civil","Operations and Supply Chain","Python"],"fms",1],["Honeywell","Industrial","Industrial engineering, automation and manufacturing roles.","https://www.google.com/search?q=Honeywell+careers+jobs",["Electrical and Embedded","Mechanical and Civil","Operations and Supply Chain","Python"],"fms",1],["Bosch","Industrial","Industrial engineering, automation and manufacturing roles.","https://www.google.com/search?q=Bosch+careers+jobs",["Electrical and Embedded","Mechanical and Civil","Operations and Supply Chain","Python"],"fms",1],["Philips","Industrial","Industrial engineering, automation and manufacturing roles.","https://www.google.com/search?q=Philips+careers+jobs",["Electrical and Embedded","Mechanical and Civil","Operations and Supply Chain","Python"],"fms",1],["Target","Retail and Travel","Technology, operations and commercial roles in retail and travel.","https://www.google.com/search?q=Target+careers+jobs",["Java","Python","Data and AI","Mobile","Operations and Supply Chain","Sales and Marketing"],"ms",1],["Walmart Global Tech","Retail and Travel","Technology, operations and commercial roles in retail and travel.","https://www.google.com/search?q=Walmart+Global+Tech+careers+jobs",["Java","Python","Data and AI","Mobile","Operations and Supply Chain","Sales and Marketing"],"ms",1],["Expedia","Retail and Travel","Technology, operations and commercial roles in retail and travel.","https://www.google.com/search?q=Expedia+careers+jobs",["Java","Python","Data and AI","Mobile","Operations and Supply Chain","Sales and Marketing"],"ms",1],["Booking.com","Retail and Travel","Technology, operations and commercial roles in retail and travel.","https://www.google.com/search?q=Booking.com+careers+jobs",["Java","Python","Data and AI","Mobile","Operations and Supply Chain","Sales and Marketing"],"ms",1],["Agoda","Retail and Travel","Technology, operations and commercial roles in retail and travel.","https://www.google.com/search?q=Agoda+careers+jobs",["Java","Python","Data and AI","Mobile","Operations and Supply Chain","Sales and Marketing"],"ms",1],["Airbus","Aerospace","Aerospace engineering, manufacturing and operations roles.","https://www.google.com/search?q=Airbus+careers+jobs",["Mechanical and Civil","Electrical and Embedded","Operations and Supply Chain"],"fms",1],["Boeing","Aerospace","Aerospace engineering, manufacturing and operations roles.","https://www.google.com/search?q=Boeing+careers+jobs",["Mechanical and Civil","Electrical and Embedded","Operations and Supply Chain"],"fms",1],["PepsiCo","Consumer Goods","Brand, sales, supply chain, finance and HR roles.","https://www.google.com/search?q=PepsiCo+careers+jobs",["Sales and Marketing","Operations and Supply Chain","Finance and Accounting","HR","Data and AI"],"fm",1],["Coca-Cola","Consumer Goods","Brand, sales, supply chain, finance and HR roles.","https://www.google.com/search?q=Coca-Cola+careers+jobs",["Sales and Marketing","Operations and Supply Chain","Finance and Accounting","HR","Data and AI"],"fm",1],["Unilever","Consumer Goods","Brand, sales, supply chain, finance and HR roles.","https://www.google.com/search?q=Unilever+careers+jobs",["Sales and Marketing","Operations and Supply Chain","Finance and Accounting","HR","Data and AI"],"fm",1]];
+var SKILLS=["Java","Python","Cloud","DevOps","Data and AI","Testing and QA","Cybersecurity","SAP and ERP","Mobile","Product and Design","Consulting","Sales and Marketing","Finance and Accounting","Banking and Risk","HR","Operations and Supply Chain","Mechanical and Civil","Electrical and Embedded"];
+function el(t,txt,cls){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function avatar(name){var w=name.split(/\s+/),i=(w.length>1?w[0][0]+w[1][0]:name.slice(0,2)).toUpperCase(),h=0;for(var k=0;k<name.length;k++)h=(h*31+name.charCodeAt(k))%360;
+var a=el("span",i,"av");a.style.background="linear-gradient(135deg,hsl("+h+" 70% 48%),hsl("+((h+40)%360)+" 70% 38%))";a.setAttribute("aria-hidden","true");return a}
+var state={q:"",ind:"All",exp:"any",yrs:3,skills:[]};
+var $=function(id){return document.getElementById(id)};
+var grid=$("grid"),countEl=$("count"),emptyEl=$("empty");
+var INDS=["All"].concat(Array.from(new Set(JOBS.map(function(j){return j[1]}))).sort());
+
+function makeChips(host,list,onclick,multi){
+list.forEach(function(n){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=n;b.setAttribute("aria-pressed",n==="All"?"true":"false");b.onclick=function(){onclick(n,b)};host.appendChild(b)})}
+makeChips($("skills"),SKILLS,function(n,b){var i=state.skills.indexOf(n);if(i>-1)state.skills.splice(i,1);else state.skills.push(n);b.setAttribute("aria-pressed",i===-1);render()});
+makeChips($("inds"),INDS,function(n,b){state.ind=n;Array.prototype.forEach.call($("inds").children,function(c){c.setAttribute("aria-pressed",c===b)});render()});
+
+Array.prototype.forEach.call(document.querySelectorAll("[data-exp]"),function(b){b.onclick=function(){
+state.exp=b.dataset.exp;
+Array.prototype.forEach.call(document.querySelectorAll("[data-exp]"),function(c){c.setAttribute("aria-pressed",c===b)});
+$("yrs").hidden=$("yrslab").hidden=state.exp!=="exp";render()}});
+$("yrs").onchange=function(e){state.yrs=+e.target.value;render()};
+$("q").addEventListener("input",function(e){state.q=e.target.value;render()});
+$("reset").onclick=function(){state={q:"",ind:"All",exp:"any",yrs:3,skills:[]};$("q").value="";$("yrs").value="3";$("yrs").hidden=$("yrslab").hidden=true;
+Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(c){var on=c.textContent==="All"||c.dataset.exp==="any";c.setAttribute("aria-pressed",on)});render()};
+
+function level(){return state.exp==="fresher"?"f":state.exp==="exp"?(state.yrs>=5?"s":"m"):""}
+function levelText(j){var l=[];if(j[5].indexOf("f")>-1)l.push("Freshers");if(j[5].indexOf("m")>-1)l.push("1 to 4 years");if(j[5].indexOf("s")>-1)l.push("5+ years");return"Hires: "+l.join(", ")}
+
+function render(){
+var q=state.q.trim().toLowerCase(),lv=level();
+var rows=JOBS.map(function(j){
+var m=j[4].filter(function(s){return state.skills.indexOf(s)>-1});
+var fit=lv&&j[5].indexOf(lv)>-1;
+return{j:j,m:m,fit:fit,score:m.length*10+(fit?4:0)}
+}).filter(function(r){
+if(state.ind!=="All"&&r.j[1]!==state.ind)return false;
+if(q&&r.j[0].toLowerCase().indexOf(q)===-1)return false;
+if(state.skills.length&&!r.m.length)return false;return true
+}).sort(function(a,b){return b.score-a.score||a.j[0].localeCompare(b.j[0])});
+grid.textContent="";
+rows.forEach(function(r,i){var j=r.j;
+var c=document.createElement("article");var best=state.skills.length&&i<3&&r.m.length>0;c.className="card"+(best?" top":"");
+var meta=document.createElement("div");meta.className="meta";
+if(best){var t0=document.createElement("span");t0.className="tag best";t0.textContent="Best match "+(i+1);meta.appendChild(t0)}
+var t=document.createElement("span");t.className="tag";t.textContent=j[1];meta.appendChild(t);
+if(r.fit){var t2=document.createElement("span");t2.className="tag fit";t2.textContent=state.exp==="fresher"?"Hires freshers":"Hires "+state.yrs+"+ yrs";meta.appendChild(t2)}
+var h=document.createElement("h2");h.textContent=j[0];
+var p=document.createElement("p");p.textContent=j[2];
+var mt=document.createElement("p");mt.className="matches";
+if(state.skills.length){var b=document.createElement("b");b.textContent=r.m.length+" of "+state.skills.length+" skills: ";mt.appendChild(b);mt.appendChild(document.createTextNode(r.m.join(", ")))}
+else mt.textContent=levelText(j);
+var a=document.createElement("a");a.className="go";a.href=j[3];a.target="_blank";a.rel="noopener noreferrer";a.textContent=j[6]?"Find careers page":"View openings";a.setAttribute("aria-label",(j[6]?"Find careers page for ":"View openings at ")+j[0]);
+var row=el("div",null,"crow");row.append(avatar(j[0]),h);c.append(row,meta,p,mt,a);grid.appendChild(c)});
+countEl.textContent=rows.length+" of "+JOBS.length+" employers"+(state.skills.length?", best matches first":"");
+emptyEl.hidden=rows.length>0}
+render();
+</script>
+<div class="modal" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gt">
+<div class="mbox">
+<button type="button" class="x" id="gx" aria-label="Close">&times;</button>
+<h2 id="gt">Download your resume</h2>
+<p class="demo">Demo mode. No account is created and no payment is taken. A live version needs a server and a payment provider.</p>
+<div id="g1">
+<div class="btns" role="group" aria-label="Account">
+<button type="button" class="chip" data-gm="in" aria-pressed="true">Sign in</button>
+<button type="button" class="chip" data-gm="up" aria-pressed="false">Create account</button>
+</div>
+<div class="f"><label for="g-mail">Email address</label><input id="g-mail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<p class="note" id="g-err" role="alert"></p>
+<button type="button" class="btn primary" id="g-next">Continue</button>
+</div>
+<div id="g2" hidden>
+<p class="note">Choose a plan to download your resume as a PDF.</p>
+<label class="plan"><input type="radio" name="plan" value="m" checked><span><b>&#8377;99 per month</b><span class="pjt">Cancel any time</span></span></label>
+<label class="plan"><input type="radio" name="plan" value="y"><span><b>&#8377;999 per year</b><span class="pjt">Save &#8377;189 compared with 12 months</span></span></label>
+<button type="button" class="btn primary" id="g-pay">Subscribe and download</button>
+</div>
+<p class="note" id="g-msg" role="status"></p>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script>
+var $2=function(id){return document.getElementById(id)};
+var TERMS=["java","python","javascript","typescript","react","angular","vue","node.js","spring boot","spring","hibernate","sql","mysql","postgresql","mongodb","oracle","aws","azure","gcp","docker","kubernetes","jenkins","git","ci/cd","devops","terraform","linux","rest api","microservices","machine learning","deep learning","nlp","generative ai","llm","tensorflow","pytorch","pandas","numpy","power bi","tableau","excel","data analysis","data engineering","data science","statistics","etl","spark","hadoop","snowflake","databricks","big data","selenium","test automation","manual testing","api testing","junit","postman","jira","agile","scrum","sap","salesforce","servicenow","android","ios","flutter","react native","kotlin","swift","c++","c#",".net","php","html","css","figma","ux design","product management","stakeholder management","communication","leadership","problem solving","teamwork","cybersecurity","siem","networking","cloud","embedded","matlab","autocad","solidworks","plc","accounting","tally","gst","financial analysis","budgeting","risk management","kyc","audit","recruitment","payroll","hr operations","supply chain","logistics","procurement","seo","digital marketing","sales","crm","business development","customer service","project management","ms office","power automate"];
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&")}
+function has(text,term){return new RegExp("(?<![a-z0-9+#])"+esc(term)+"(?![a-z0-9+#])","i").test(text)}
+function lines(v){return v.split("\n").map(function(s){return s.trim()}).filter(Boolean)}
+function el(t,txt,cls){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+
+function addXp(d){d=d||{};var b=el("div",null,"xp");
+[["Job title","t","e.g. Software Engineer"],["Company","c",""],["Dates","d","e.g. Jun 2021 to Present"]].forEach(function(f){
+var w=el("div",null,"f"),l=el("label",f[0]),i=document.createElement("input");i.className="xp-"+f[1];i.placeholder=f[2];i.value=d[f[1]]||"";i.setAttribute("aria-label",f[0]);w.append(l,i);b.appendChild(w)});
+var w=el("div",null,"f"),l=el("label","What you did (one point per line)"),ta=document.createElement("textarea");ta.className="xp-b";ta.rows=4;ta.value=d.b||"";w.append(l,ta);b.appendChild(w);
+var rm=el("button","Remove this job","btn");rm.type="button";rm.onclick=function(){b.remove()};b.appendChild(rm);$2("xps").appendChild(b)}
+function readXps(){return Array.prototype.map.call(document.querySelectorAll("#xps .xp"),function(b){return{t:b.querySelector(".xp-t").value.trim(),c:b.querySelector(".xp-c").value.trim(),d:b.querySelector(".xp-d").value.trim(),b:lines(b.querySelector(".xp-b").value)}}).filter(function(x){return x.t||x.c||x.b.length})}
+
+function build(){
+var jd=$2("r-jd").value,yrs=+$2("r-exp").value,xps=readXps();
+var skills=$2("r-skills").value.split(/[,\n]/).map(function(s){return s.trim()}).filter(Boolean);
+var role=$2("r-role").value.trim();
+if(!role){var fl=lines(jd)[0]||"";role=fl.length<70?fl.replace(/^(job title|role|position)\s*[:\-]\s*/i,""):""}
+var jdTerms=TERMS.filter(function(t){return has(jd,t)});
+var score=function(txt){return jdTerms.reduce(function(n,t){return n+(has(txt,t)?1:0)},0)};
+var skillsSorted=skills.map(function(s,i){return{s:s,k:has(jd,s)?1:0,i:i}}).sort(function(a,b){return b.k-a.k||a.i-b.i});
+var key=skillsSorted.filter(function(x){return x.k}).map(function(x){return x.s}),other=skillsSorted.filter(function(x){return!x.k}).map(function(x){return x.s});
+var lead=(key.length?key:skills).slice(0,3);
+var list=function(a){return a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:a[0]||""};
+var sum=$2("r-sum").value.trim();
+if(!sum&&(role||lead.length)){
+ var r=role||"professional";
+ sum=yrs===0?"Motivated fresher targeting a "+r+" role"+(lead.length?", with working knowledge of "+list(lead)+" gained through projects and coursework.":"."):
+ "Results-focused "+r+" with "+yrs+"+ years of experience"+(lead.length?" in "+list(lead)+".":".")}
+var name=$2("r-name").value.trim();
+var p=$2("paper");p.textContent="";
+p.appendChild(el("h1",name||"Your Name"));
+var contact=[$2("r-email").value.trim(),$2("r-phone").value.trim(),$2("r-city").value.trim(),$2("r-link").value.trim()].filter(Boolean).join("  |  ");
+if(contact)p.appendChild(el("div",contact,"ct"));
+var sec=function(t){p.appendChild(el("h3",t))};
+if(sum){sec("Summary");p.appendChild(el("p",sum))}
+if(skills.length){sec("Skills");if(key.length){var a=el("p");a.appendChild(el("b","Key skills: "));a.appendChild(document.createTextNode(key.join(", ")));p.appendChild(a)}
+ if(other.length){var o=el("p");o.appendChild(el("b",key.length?"Other skills: ":"Skills: "));o.appendChild(document.createTextNode(other.join(", ")));p.appendChild(o)}}
+if(xps.length){sec("Experience");xps.forEach(function(x){
+ var h=el("div",null,"h");h.appendChild(el("span",[x.t,x.c].filter(Boolean).join(", ")));h.appendChild(el("span",x.d));p.appendChild(h);
+ var ul=el("ul");x.b.map(function(t,i){return{t:t,k:score(t),i:i}}).sort(function(a,b){return b.k-a.k||a.i-b.i}).slice(0,6).forEach(function(b){ul.appendChild(el("li",b.t))});p.appendChild(ul)})}
+var pr=lines($2("r-proj").value).concat(selectedProjects(jd,role));
+if(pr.length){sec("Projects");var u=el("ul");pr.map(function(t,i){return{t:t,k:score(t),i:i}}).sort(function(a,b){return b.k-a.k||a.i-b.i}).forEach(function(b){projLi(u,b.t)});p.appendChild(u)}
+var ed=lines($2("r-edu").value);
+if(ed.length){sec("Education");ed.forEach(function(t){p.appendChild(el("p",t))})}
+if(!p.querySelector("h3")){p.appendChild(el("p","Add your skills, experience or education on the left, then press Create resume again.","empty2"))}
+
+var rtext=[skills.join(" "),sum,xps.map(function(x){return x.t+" "+x.b.join(" ")}).join(" "),pr.join(" "),ed.join(" ")].join(" ");
+var hit=jdTerms.filter(function(t){return has(rtext,t)}),miss=jdTerms.filter(function(t){return!has(rtext,t)});
+var c=$2("cover");c.textContent="";c.appendChild(el("h2","Job match"));atsBlock(c,{jdTerms:jdTerms,hit:hit,xps:xps,pr:pr,ed:ed,sum:sum,skills:skills});
+if(!jdTerms.length){c.appendChild(el("p","No known skill keywords were found in the job description. Paste the full text of the job post to see a match.","note"))}
+else{var pct=Math.round(hit.length/jdTerms.length*100);
+ c.appendChild(el("p",pct+"% of the skills asked for in the job description appear in your resume ("+hit.length+" of "+jdTerms.length+").","note"));
+ var bar=el("div",null,"bar2"),fill=el("i");fill.style.width=pct+"%";bar.appendChild(fill);c.appendChild(bar);
+ if(hit.length){c.appendChild(el("p","In your resume","note"));var u1=el("ul",null,"kw");hit.forEach(function(t){u1.appendChild(el("li",t))});c.appendChild(u1)}
+ if(miss.length)missBlock(c,miss)}
+projBlock(c,jd,role);
+var need=jd.match(/(\d+)\s*\+?\s*(?:to\s*\d+\s*)?(?:years|yrs)/i);
+if(need&&+need[1]>yrs)c.appendChild(el("p","The job asks for about "+need[1]+" years of experience and you chose "+(yrs===0?"fresher":yrs+"+ years")+". You can still apply if your projects and skills fit well.","note"))}
+
+var DISP={"sql":"SQL","aws":"AWS","gcp":"GCP","rest api":"REST API","ci/cd":"CI/CD","html":"HTML","css":"CSS","etl":"ETL","nlp":"NLP","llm":"LLM","ios":"iOS",".net":".NET","node.js":"Node.js","power bi":"Power BI","sap":"SAP","crm":"CRM","seo":"SEO","gst":"GST","kyc":"KYC","plc":"PLC","siem":"SIEM","junit":"JUnit","mysql":"MySQL","postgresql":"PostgreSQL","mongodb":"MongoDB","tensorflow":"TensorFlow","pytorch":"PyTorch","javascript":"JavaScript","typescript":"TypeScript","c++":"C++","c#":"C#","ms office":"MS Office","hr operations":"HR Operations","ux design":"UX Design","gcp":"GCP","devops":"DevOps","generative ai":"Generative AI","servicenow":"ServiceNow","autocad":"AutoCAD","solidworks":"SolidWorks","matlab":"MATLAB","hadoop":"Hadoop"};
+function dn(t){return DISP[t]||t.replace(/\b\w/g,function(c){return c.toUpperCase()})}
+function jl(a){a=a.map(dn);return a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:a[0]||""}
+var PG=[
+["Backend REST API Service",["java","spring boot","spring","hibernate","python","node.js",".net","c#","php","sql","mysql","postgresql","mongodb","oracle","rest api","microservices"],"Built a REST API service using {L} with a database, input validation, login security and documented endpoints."],
+["Data Analysis and Reporting Project",["python","pandas","numpy","sql","excel","power bi","tableau","etl","spark","hadoop","snowflake","databricks","data analysis","data engineering","data science","statistics","big data","machine learning","deep learning","nlp","tensorflow","pytorch","generative ai","llm"],"Collected and cleaned a public dataset, then built an analysis and dashboard using {L} that shows trends and recommendations."],
+["Test Automation Suite",["selenium","test automation","manual testing","api testing","junit","postman","jira"],"Created a test suite using {L} that covers functional and API test cases, with a defect log and a test summary report."],
+["Responsive Web Application",["html","css","javascript","typescript","react","angular","vue","figma","ux design"],"Built a responsive web application using {L} with reusable components and a clean layout for phone and desktop."],
+["CI/CD and Cloud Deployment",["aws","azure","gcp","docker","kubernetes","terraform","jenkins","ci/cd","devops","linux","cloud","git"],"Set up an automated build, test and deployment pipeline using {L} for a sample application."],
+["Mobile Application",["android","kotlin","ios","swift","flutter","react native"],"Built a mobile application using {L} with a login screen, data from an API and local storage."],
+["Business Case Study",["sales","crm","business development","seo","digital marketing","customer service","accounting","tally","gst","financial analysis","budgeting","audit","risk management","kyc","recruitment","payroll","hr operations","supply chain","logistics","procurement","project management","stakeholder management","ms office","power automate","salesforce","servicenow","sap"],"Completed a case study applying {L} to a real business process, with findings and improvement steps."]
+];
+var PSEL={};
+function suggestProjects(jd,role){var jt=TERMS.filter(function(t){return has(jd,t)});if(jt.indexOf("spring boot")>-1)jt=jt.filter(function(t){return t!=="spring"});var out=[],tech=[];
+PG.forEach(function(g){var ts=jt.filter(function(t){return g[1].indexOf(t)>-1}).slice(0,7);if(ts.length){tech=tech.concat(ts);out.push({title:g[0],tools:jl(ts),text:g[2].replace("{L}",jl(ts))})}});
+tech=tech.filter(function(t,i){return tech.indexOf(t)===i});
+if(tech.length>=3){out.unshift({title:(role||"Role")+" Capstone Project",tools:jl(tech.slice(0,12)),text:"Designed and built an end-to-end project covering "+jl(tech.slice(0,12))+", from requirements and development to testing and deployment."})}
+return out}
+function selectedProjects(jd,role){return suggestProjects(jd,role).filter(function(s){return PSEL[s.title]}).map(function(s){return s.title+": "+s.text+" Tools: "+s.tools+"."})}
+function projLi(ul,t){var li=el("li"),i=t.indexOf(": ");if(i>0&&i<60){li.appendChild(el("b",t.slice(0,i+1)));li.appendChild(document.createTextNode(" "+t.slice(i+2)))}else li.textContent=t;ul.appendChild(li)}
+function atsBlock(c,d){
+var cov=d.jdTerms.length?d.hit.length/d.jdTerms.length:0,kp=Math.round(cov*60),sec=0;
+[d.sum,d.skills.length,d.xps.length||d.pr.length,d.ed.length].forEach(function(v){if(v)sec+=4});
+var ct=($2("r-name").value.trim()?3:0)+($2("r-email").value.trim()?4:0)+($2("r-phone").value.trim()?3:0);
+var bl=[];d.xps.forEach(function(x){bl=bl.concat(x.b)});bl=bl.concat(d.pr);
+var nums=bl.filter(function(t){return/\d|%/.test(t)}).length,np=Math.min(9,Math.round(nums/3*9)),lp=Math.min(5,Math.round(bl.length/6*5));
+var tot=kp+sec+ct+np+lp;
+var box=el("div",null,"scorebox");box.appendChild(el("div",tot+" / 100","score"));
+box.appendChild(el("p",tot>=80?"Good. This resume should read well in most applicant tracking systems.":"Below 80. The tips below show how to raise it.","note"));
+var bar=el("div",null,"bar2"),f=el("i");f.style.width=tot+"%";bar.appendChild(f);box.appendChild(bar);
+var rows=el("ul",null,"kw");[["Job keywords",kp,60],["Sections",sec,16],["Contact details",ct,10],["Numbers in points",np,9],["Detail",lp,5]].forEach(function(r){rows.appendChild(el("li",r[0]+" "+r[1]+"/"+r[2],r[1]>=r[2]*0.8?"":"miss"))});box.appendChild(rows);
+var tips=[];if(!d.jdTerms.length)tips.push("Paste the full job description to score keyword match.");
+if(kp<48&&d.jdTerms.length)tips.push("Tick the skills you really have in the list below, and add the suggested projects.");
+if(np<9)tips.push("Add numbers to your points, such as counts, percentages or time saved.");
+if(!d.sum)tips.push("Add a short summary.");if(!d.ed.length)tips.push("Add your education.");if(ct<10)tips.push("Add your name, email and phone.");
+tips.forEach(function(t){box.appendChild(el("p","• "+t,"note"))});
+box.appendChild(el("p","This is an estimate from our own checks. Real applicant tracking systems score differently.","note"));c.appendChild(box)}
+function missBlock(c,miss){c.appendChild(el("p","Asked for in the job description but not in your resume. Tick only the skills you really have and they are added.","note"));
+var w=el("div",null,"ticks");miss.forEach(function(t){var l=el("label"),i=document.createElement("input");i.type="checkbox";i.onchange=function(){var s=$2("r-skills");s.value=(s.value.trim()?s.value.trim().replace(/,\s*$/,"")+", ":"")+dn(t);build()};l.appendChild(i);l.appendChild(document.createTextNode(" "+dn(t)));w.appendChild(l)});c.appendChild(w)}
+function projBlock(c,jd,role){var s=suggestProjects(jd,role);if(!s.length)return;
+c.appendChild(el("h2","Projects that cover the job's skills"));
+c.appendChild(el("p","Add a project only if you have built it, or will build it before you apply. Interviewers ask about projects. The first one covers all the skills in one project.","note"));
+s.forEach(function(p){var l=el("label",null,"pj"),i=document.createElement("input");i.type="checkbox";i.checked=!!PSEL[p.title];i.onchange=function(){PSEL[p.title]=i.checked;build()};
+var d=el("span");d.appendChild(el("b",p.title));d.appendChild(el("span",p.text,"pjt"));l.appendChild(i);l.appendChild(d);c.appendChild(l)})}
+
+$2("addxp").onclick=function(){addXp()};
+$2("mk").onclick=build;
+$2("clr").onclick=function(){Array.prototype.forEach.call(document.querySelectorAll("#view-resume input,#view-resume textarea"),function(i){i.value=""});$2("xps").textContent="";addXp();$2("r-exp").value="0"};
+$2("ex").onclick=function(){
+$2("r-jd").value="Java Developer\nWe are hiring a Java Developer with 2+ years of experience. You will build REST APIs and microservices using Java, Spring Boot and SQL, deploy on AWS using Docker, and work in an Agile team with Git and Jenkins. Good communication and problem solving skills are required.";
+$2("r-role").value="Java Developer";$2("r-exp").value="2";$2("r-name").value="Sample Candidate";$2("r-email").value="name@example.com";$2("r-phone").value="+91 90000 00000";$2("r-city").value="Pune";
+$2("r-skills").value="Python, SQL, Java, Git, Spring Boot, Excel, Docker";
+$2("xps").textContent="";addXp({t:"Software Engineer",c:"Example Technologies",d:"Jul 2022 to Present",b:"Prepared monthly reports in Excel for the sales team\nBuilt REST APIs in Java and Spring Boot used by 3 internal teams\nWrote SQL queries that cut report time from 20 minutes to 2 minutes\nPackaged services with Docker for the test environment"});
+$2("r-proj").value="Expense tracker: Spring Boot and SQL app with a REST API";$2("r-edu").value="B.Tech Computer Science, Example University, 2022";build()};
+
+addXp();
+
+function route(){var r=location.hash==="#resume";$2("view-jobs").hidden=r;$2("view-resume").hidden=!r;
+$2("tab-jobs").setAttribute("aria-current",r?"false":"page");$2("tab-resume").setAttribute("aria-current",r?"page":"false");
+if(r&&!$2("r-skills").value&&state.skills.length)$2("r-skills").value=state.skills.join(", ")}
+window.addEventListener("hashchange",route);route();
+</script>
+<script>
+var ready=false;
+function setReady(v){ready=v;$2("mk").disabled=!v}
+setReady(false);
+var oldEx=$2("ex").onclick;$2("ex").onclick=function(){oldEx();setReady(true);$2("up-st").textContent="Example data loaded."};
+var oldClr=$2("clr").onclick;$2("clr").onclick=function(){oldClr();setReady(false);$2("r-file").value="";$2("up-st").textContent="Upload your old resume to continue."};
+$2("man").onclick=function(){setReady(true);$2("up-st").textContent="Type your details below, then press Create resume."};
+$2("mk").onclick=function(){if(ready)build();else $2("up-st").textContent="Upload your old resume first, or choose to type your details."};
+
+function readPdf(buf){return pdfjsLib.getDocument({data:buf}).promise.then(function(doc){
+var jobs=[];for(var i=1;i<=doc.numPages;i++)jobs.push(doc.getPage(i).then(function(pg){return pg.getTextContent()}).then(function(tc){
+var rows={};tc.items.forEach(function(it){var y=Math.round(it.transform[5]/3);(rows[y]=rows[y]||[]).push(it)});
+return Object.keys(rows).map(Number).sort(function(a,b){return b-a}).map(function(y){return rows[y].sort(function(a,b){return a.transform[4]-b.transform[4]}).map(function(i){return i.str}).join(" ")}).join("\n")}));
+return Promise.all(jobs).then(function(p){return p.join("\n")})})}
+function readFile(f){var n=f.name.toLowerCase();
+if(n.slice(-4)===".txt")return f.text();
+return f.arrayBuffer().then(function(buf){
+ if(n.slice(-4)===".pdf"){if(!window.pdfjsLib)throw new Error("lib");pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";return readPdf(buf)}
+ if(n.slice(-5)===".docx"){if(!window.mammoth)throw new Error("lib");return mammoth.extractRawText({arrayBuffer:buf}).then(function(r){return r.value})}
+ throw new Error("type")})}
+
+var MON="(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.?";
+var DR=new RegExp("((?:"+MON+"\\s*,?\\s*)?(?:19|20)\\d{2}\\s*(?:-|–|—|to)\\s*(?:(?:"+MON+"\\s*,?\\s*)?(?:19|20)\\d{2}|present|current|till date|now))","i");
+var HEADS=[["sum",/^(professional\s+)?(summary|profile|objective|career objective|about me)$/],["skills",/^(technical\s+|key\s+|core\s+)?(skills|competencies|skills\s*(&|and)\s*tools)$/],["exp",/^(work\s+|professional\s+|relevant\s+)?(experience|employment|employment history|work history)$/],["proj",/^(academic\s+|personal\s+)?projects?$/],["edu",/^(education|educational qualifications?|academic (background|qualifications))$/],["other",/^(certifications?|achievements|awards|languages|interests|hobbies|declaration|references|personal details|extra.?curricular.*)$/]];
+function headOf(l){var t=l.replace(/[:•\-–|]+$/,"").trim().toLowerCase();if(t.length>40)return null;for(var i=0;i<HEADS.length;i++)if(HEADS[i][1].test(t))return HEADS[i][0];return null}
+var BUL=/^[\s•●▪◦·➢\*\-–]+/;
+function parseResume(text){
+var L=text.replace(/\r/g,"").split("\n").map(function(s){return s.replace(/\s+/g," ").trim()}).filter(Boolean);
+var out={name:"",email:"",phone:"",link:"",city:"",sum:"",skills:[],xps:[],proj:[],edu:[]};
+var all=L.join("\n");
+var m=all.match(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/);if(m)out.email=m[0];
+m=all.match(/(\+?\d{1,3}[\s\-]?)?(\(?\d{3,5}\)?[\s\-]?)?\d{3,5}[\s\-]?\d{4,5}/);
+var pm=all.match(/(\+?\d[\d\s\-()]{8,}\d)/);if(pm&&pm[0].replace(/\D/g,"").length>=10)out.phone=pm[0].trim();
+m=all.match(/(?:https?:\/\/)?(?:www\.)?(?:linkedin\.com|github\.com)\/[^\s|,]+/i);if(m)out.link=m[0];
+for(var i=0;i<Math.min(L.length,6);i++){var l=L[i];if(!/[@\d\/]/.test(l)&&l.split(" ").length<=4&&l.length<=40&&!headOf(l)){out.name=l.replace(/\b(\w)(\w*)/g,function(a,b,c){return c===c.toUpperCase()&&c.length>1?b+c.toLowerCase():a});break}}
+var sec={},cur="top";L.forEach(function(l){var h=headOf(l);if(h){cur=h;sec[cur]=sec[cur]||[]}else{(sec[cur]=sec[cur]||[]).push(l)}});
+out.sum=(sec.sum||[]).join(" ").slice(0,500);
+var sk=[];(sec.skills||[]).forEach(function(l){var t=l.indexOf(":")>-1&&l.indexOf(":")<30?l.slice(l.indexOf(":")+1):l;t.split(/[,|;•]/).forEach(function(s){s=s.replace(BUL,"").trim();if(s&&s.length<=35)sk.push(s)})});
+TERMS.forEach(function(t){if(has(all,t)&&!sk.some(function(s){return s.toLowerCase().indexOf(t)>-1}))sk.push(t.length<=4?t.toUpperCase():t.replace(/\b\w/g,function(c){return c.toUpperCase()}))});
+var seen={};out.skills=sk.filter(function(s){var k=s.toLowerCase();if(seen[k])return false;seen[k]=1;return true}).slice(0,40);
+var cx=null,pre=[];
+(sec.exp||[]).forEach(function(l){var bl=BUL.test(l),dm=l.match(DR);
+ if(dm&&!bl){var rest=l.replace(DR,"").replace(/[|,()\-–]+\s*$/,"").replace(/^[|,()\-–\s]+/,"").trim();
+  if(!rest&&pre.length)rest=pre.join(" | ");
+  var parts=rest.split(/\s+\|\s+|\s+at\s+|\s+-\s+|\s+–\s+|,\s+/);
+  cx={t:parts[0]||"",c:parts.slice(1).join(", "),d:dm[1],b:[]};out.xps.push(cx);pre=[]}
+ else if(bl||cx){if(cx)cx.b.push(l.replace(BUL,""))}
+ else pre=[l]});
+(sec.proj||[]).forEach(function(l){var t=l.replace(BUL,"");if(t.length>3)out.proj.push(t)});
+out.proj=out.proj.slice(0,6);
+out.edu=(sec.edu||[]).map(function(l){return l.replace(BUL,"")}).slice(0,5);
+var ys=[];out.xps.forEach(function(x){var y=x.d.match(/(?:19|20)\d{2}/);if(y)ys.push(+y[0])});
+var yrs=ys.length?new Date().getFullYear()-Math.min.apply(null,ys):0;
+out.exp=yrs>=8?"8":yrs>=5?"5":yrs>=3?"3":yrs>=2?"2":yrs>=1?"1":"0";
+return out}
+
+function fill(o){
+$2("r-name").value=o.name;$2("r-email").value=o.email;$2("r-phone").value=o.phone;$2("r-link").value=o.link;
+$2("r-skills").value=o.skills.join(", ");$2("r-sum").value=o.sum;$2("r-proj").value=o.proj.join("\n");$2("r-edu").value=o.edu.join("\n");
+$2("r-exp").value=o.exp;$2("xps").textContent="";if(o.xps.length)o.xps.forEach(function(x){addXp({t:x.t,c:x.c,d:x.d,b:x.b.join("\n")})});else addXp()}
+$2("r-file").onchange=function(e){var f=e.target.files[0];if(!f)return;var st=$2("up-st");st.textContent="Reading "+f.name+"...";
+readFile(f).then(function(text){
+ if(!text||text.trim().length<40){st.textContent="No text could be read from this file. It may be a scanned image. Upload a text PDF or Word file, or type your details.";return}
+ var o=parseResume(text);fill(o);setReady(true);
+ var got=[o.name&&"name",o.email&&"email",o.phone&&"phone",o.skills.length&&o.skills.length+" skills",o.xps.length&&o.xps.length+" jobs",o.proj.length&&"projects",o.edu.length&&"education"].filter(Boolean);
+ st.textContent="Read from your resume: "+(got.join(", ")||"very little")+". Check every field below and fix anything that is wrong or missing, then paste the job description and press Create resume."
+}).catch(function(err){st.textContent=err&&err.message==="type"?"This file type is not supported. Upload a PDF, a .docx Word file or a .txt file. For an old .doc file, save it as .docx first.":"This file could not be read. Try another file, or type your details."})};
+</script>
+<script>
+var DL=null;if(window.claude&&claude.use){claude.use("downloads").then(function(d){DL=d},function(){})}
+var unlocked=false,gmode="in";
+var P=$2("paper");
+["copy","cut","contextmenu","dragstart","selectstart"].forEach(function(ev){P.addEventListener(ev,function(e){e.preventDefault()})});
+document.addEventListener("keydown",function(e){if(location.hash!=="#resume")return;var k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==="p"||k==="s"||k==="u"))e.preventDefault()});
+function hasResume(){return!!P.querySelector("h3")}
+function fileName(){var n=$2("r-name").value.trim().replace(/[^A-Za-z0-9 ._-]/g,"");return(n||"My")+" Resume.pdf"}
+function makePdf(){var J=window.jspdf.jsPDF,doc=new J({unit:"pt",format:"a4"}),W=595,H=842,M=48,mw=W-2*M,y=M;
+function chk(h){if(y+h>H-M){doc.addPage();y=M}}
+function put(s,size,style,x,w){doc.setFont("times",style);doc.setFontSize(size);doc.splitTextToSize(s,w).forEach(function(l){chk(size*1.35);doc.text(l,x,y);y+=size*1.35})}
+Array.prototype.forEach.call(P.children,function(n){var t=n.textContent.trim();if(!t)return;
+ if(n.tagName==="H1"){put(t,20,"bold",M,mw);}
+ else if(n.className==="ct"){put(t,10,"normal",M,mw);y+=4}
+ else if(n.tagName==="H3"){y+=6;chk(20);doc.setFont("times","bold");doc.setFontSize(11);doc.text(t.toUpperCase(),M,y);y+=4;doc.setLineWidth(.6);doc.line(M,y,W-M,y);y+=12}
+ else if(n.className==="h"){var s=n.children;chk(16);doc.setFont("times","bold");doc.setFontSize(11);doc.text(s[0].textContent,M,y);doc.setFont("times","normal");doc.text(s[1].textContent,W-M,y,{align:"right"});y+=15}
+ else if(n.tagName==="UL"){Array.prototype.forEach.call(n.children,function(li){var ls=doc.splitTextToSize(li.textContent,mw-16);doc.setFont("times","normal");doc.setFontSize(10.5);ls.forEach(function(l,i){chk(14);if(i===0)doc.text("•",M+4,y);doc.text(l,M+16,y);y+=14});y+=2});y+=4}
+ else{put(t,10.5,"normal",M,mw);y+=3}});
+return doc.output("blob")}
+function doDownload(){var m=$2("g-msg");
+if(!hasResume()){m.textContent="Create your resume first, then download it.";return}
+if(!DL||!window.jspdf){m.textContent="Downloads are not available in this view. Open the site in a browser or on a computer.";return}
+try{DL.save({filename:fileName(),data:makePdf()}).then(function(){m.textContent="Your resume was saved as a PDF."},function(err){m.textContent=err&&err.code==="declined"?"The download was cancelled.":"The file could not be saved. Try again."})}catch(e){m.textContent="The file could not be created. Try again."}}
+function openGate(){$2("g-msg").textContent="";$2("g-err").textContent="";
+if(unlocked){$2("gate").hidden=false;$2("g1").hidden=$2("g2").hidden=true;doDownload();return}
+$2("g1").hidden=false;$2("g2").hidden=true;$2("gate").hidden=false;$2("g-mail").focus()}
+function closeGate(){$2("gate").hidden=true}
+$2("dl").onclick=function(){if(!hasResume()){$2("cpn").textContent="Create your resume first.";return}$2("cpn").textContent="";openGate()};
+$2("gx").onclick=closeGate;$2("gate").addEventListener("click",function(e){if(e.target===$2("gate"))closeGate()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$2("gate").hidden)closeGate()});
+Array.prototype.forEach.call(document.querySelectorAll("[data-gm]"),function(b){b.onclick=function(){gmode=b.dataset.gm;Array.prototype.forEach.call(document.querySelectorAll("[data-gm]"),function(c){c.setAttribute("aria-pressed",c===b)});$2("g-next").textContent=gmode==="in"?"Continue":"Create account"}});
+$2("g-next").onclick=function(){var v=$2("g-mail").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$2("g-err").textContent="Enter a valid email address, for example you@example.com.";return}
+$2("g-err").textContent="";$2("g1").hidden=true;$2("g2").hidden=false};
+$2("g-pay").onclick=function(){unlocked=true;$2("g2").hidden=true;$2("g-msg").textContent="Demo: no payment was taken.";doDownload()};
+</script>
+<script>
+function setIndustry(n){state.ind=n;Array.prototype.forEach.call($("inds").children,function(c){c.setAttribute("aria-pressed",c.textContent===n)});render();var f=document.getElementById("filters");if(f&&f.scrollIntoView)f.scrollIntoView({behavior:"smooth",block:"start"})}
+$("s1").textContent=JOBS.length;$("s2").textContent=INDS.length-1;$("s3").textContent=SKILLS.length;
+$("hp").textContent=JOBS.length+" employers, one place";
+["Google","Amazon","Microsoft","TCS","Infosys"].forEach(function(n){var j=JOBS.filter(function(x){return x[0]===n})[0];if(!j)return;
+var a=el("a",null,"logo");a.href=j[3];a.target="_blank";a.rel="noopener noreferrer";a.appendChild(avatar(n));a.appendChild(el("span",n));a.setAttribute("aria-label","Careers at "+n);$("logos").appendChild(a)});
+INDS.slice(1).forEach(function(n){var b=el("button",null,"cat");b.type="button";var c=JOBS.filter(function(j){return j[1]===n}).length;
+b.appendChild(avatar(n));b.appendChild(el("b",n));b.appendChild(el("span",c+(c===1?" employer":" employers"),"n"));b.onclick=function(){setIndustry(n)};$("cats").appendChild(b)});
+$("cta1").onclick=function(e){e.preventDefault();var f=document.getElementById("filters");if(f)f.scrollIntoView({behavior:"smooth"})};
+var root=document.documentElement;if(!root.getAttribute("data-theme"))root.setAttribute("data-theme",typeof matchMedia==="function"&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+function tlabel(){$("tt").textContent=root.getAttribute("data-theme")==="dark"?"Light mode":"Dark mode"}
+$("tt").onclick=function(){root.setAttribute("data-theme",root.getAttribute("data-theme")==="dark"?"light":"dark");tlabel()};tlabel();
+</script>
+</body>
+</html>

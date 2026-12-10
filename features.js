@@ -81,7 +81,8 @@ D.addEventListener("keydown",function(e){if(e.key==="Escape"&&openMenu){var b=op
 /* ---------- shortlist ---------- */
 function shortlist(){return getJ("short",[])}
 function isShort(co){return shortlist().indexOf(co)>-1}
-function toggleShort(co){var s=shortlist(),i=s.indexOf(co);if(i>-1)s.splice(i,1);else s.unshift(co);setJ("short",s);toast(i>-1?co+" removed from your shortlist.":co+" added to your shortlist.");refreshJobs()}
+function needUser(msg){if(user())return false;if(window.MJL_needLogin)window.MJL_needLogin(msg);return true}
+function toggleShort(co){if(needUser("Sign in to save employers to your shortlist."))return;var s=shortlist(),i=s.indexOf(co);if(i>-1)s.splice(i,1);else s.unshift(co);setJ("short",s);toast(i>-1?co+" removed from your shortlist.":co+" added to your shortlist.");refreshJobs()}
 
 /* ---------- tracker data ---------- */
 var STAGES=[{k:"saved",n:"Saved",c:"#8b95b0"},{k:"applied",n:"Applied",c:"#3b7bff"},{k:"interview",n:"Interview",c:"#a855f7"},{k:"offer",n:"Offer",c:"#12a36b"},{k:"rejected",n:"Rejected",c:"#e5484d"}];
@@ -104,7 +105,7 @@ D.body.appendChild(dlg);
 var dl=E("datalist");dl.id="fx-co-l";JOBS.forEach(function(j){dl.appendChild(new Option(j[0]))});D.body.appendChild(dl);
 STAGES.forEach(function(s){$("fd-st").appendChild(new Option(s.n,s.k))});
 var editId=null,lastFocus=null;
-function openDlg(a,fresh){lastFocus=D.activeElement;editId=a&&a.id&&!fresh?a.id:null;a=a||{};
+function openDlg(a,fresh){if(needUser("Sign in to track your job applications."))return;lastFocus=D.activeElement;editId=a&&a.id&&!fresh?a.id:null;a=a||{};
 $("fx-dlg-h").textContent=editId?"Edit application":"Track an application";
 $("fd-co").value=a.co||"";$("fd-role").value=a.role||"";$("fd-st").value=a.st||"applied";$("fd-ap").value=a.ap||(editId?"":today());$("fd-fu").value=a.fu!=null?a.fu:(editId?"":addDays(7));$("fd-url").value=a.url||"";$("fd-notes").value=a.notes||"";$("fd-err").textContent="";$("fd-del").hidden=!editId;
 if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");setTimeout(function(){(a.co?$("fd-role"):$("fd-co")).focus()},30)}

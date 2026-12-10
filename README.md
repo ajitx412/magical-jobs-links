@@ -2,7 +2,7 @@
 
 All fresh job links in one place: careers pages for 124 employers, Naukri search by skill and role, a resume builder, a profile, an application tracker and career tools.
 
-- Website: https://ajitx412.github.io/magical-jobs-links/
+- Website: https://magicaljobslink.in/
 - Claude version: https://claude.ai/artifact/W5kPp1Sfbs814ALFciw6n2
 
 ## Files

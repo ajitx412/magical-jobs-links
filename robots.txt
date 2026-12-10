@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /backup/
 
-Sitemap: https://ajitx412.github.io/magical-jobs-links/sitemap.xml
+Sitemap: https://magicaljobslink.in/sitemap.xml
